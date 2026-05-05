@@ -1,0 +1,91 @@
+<!-- 
+
+Q 2. Create a basic RESTful API using Node.js and Express??
+
+To create a basic RESTful API using Node.js and Express, you can follow these steps :-
+
+1. Set Up Your Project :- First, create a new directory for your project and navigate into it. Then, initialize a new Node.js project using npm (Node Package Manager) by running the following command in your terminal:
+
+   ```
+   npm init -y
+   ```
+
+   This will create a `package.json` file with default settings.
+
+2. Install Express :- Next, you need to install the Express framework, which will help you create the RESTful API. Run the following command to install Express:
+
+    ```
+    npm install express
+    ```
+
+
+3. Create the Server :- Now, create a new file named `server.js` in your project directory. This file will contain the code for your Express server. Open `server.js` and add the following code to set up a basic server :-
+
+    ```javascript
+    const express = require('express');
+    const app = express();
+    const PORT = 3000;
+    
+    // Middleware to parse JSON bodies
+    app.use(express.json());
+    
+    // Sample data (you can replace this with a database later)
+    let items = [
+      { id: 1, name: 'Item 1' },
+      { id: 2, name: 'Item 2' },
+      { id: 3, name: 'Item 3' }
+    ];
+    
+    // GET endpoint to retrieve all items
+    app.get('/api/items', (req, res) => {
+      res.json(items);
+    });
+    
+    // POST endpoint to create a new item
+    app.post('/api/items', (req, res) => {
+      const newItem = {
+         id: items.length + 1,
+         name: req.body.name
+      };
+      items.push(newItem);
+      res.status(201).json(newItem);
+    });
+
+    // PUT - Update item by ID
+    app.put('/api/items/:id', (req, res) => {
+    const id = parseInt(req.params.id);
+    const item = items.find(i => i.id === id);
+
+    if (!item) {
+      return res.status(404).send('Item not found');
+    }
+
+    item.name = req.body.name;
+    res.json(item);
+    });
+
+    // DELETE - Delete item by ID
+    app.delete('/api/items/:id', (req, res) => {
+      const id = parseInt(req.params.id);
+      items = items.filter(i => i.id !== id);
+
+      res.send('Item deleted successfully');
+    });
+    
+    // Start the server
+    app.listen(PORT, () => {
+      console.log(`Server is running on http://localhost:${PORT}`);
+    });
+    ```
+
+
+4. Run the Server :- Save the `server.js` file and run the server using the following command in your terminal :-
+
+    ```
+    node server.js
+    ```
+    
+    You should see a message indicating that the server is running.
+
+=>> This API implements CRUD operations using Express.js with proper routing and request handling.
+-->
